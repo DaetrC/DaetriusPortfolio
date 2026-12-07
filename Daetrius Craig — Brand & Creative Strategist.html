@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daetrius Craig — Brand &amp; Creative Strategist</title>
+<meta name="description" content="Daetrius Craig is an Atlanta-based brand and creative strategist building brands at the intersection of culture, creativity, and commerce.">
+<meta property="og:title" content="Daetrius Craig — Brand & Creative Strategist">
+<meta property="og:description" content="Building brands at the intersection of culture, creativity, and commerce.">
+<meta property="og:type" content="website">
+<style>
+  /* ============================================================
+     DESIGN SYSTEM
+  ============================================================ */
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --charcoal: #1c1c1c;
+    --mid: #3a3a3a;
+    --muted: #787878;
+    --border: #2a2a2a;
+    --border-light: #e8e4de;
+    --accent: #c8b89a;
+    --font-display: 'Times New Roman', Times, serif;
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --transition: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Typography */
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .display-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .body-lg { font-size: 1.1rem; line-height: 1.75; font-weight: 300; }
+  .body-sm { font-size: 0.875rem; line-height: 1.65; color: var(--muted); }
+
+  /* Layout */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 768px) { .container { padding: 0 24px; } }
+
+  /* Links */
+  a { color: inherit; text-decoration: none; }
+  a:hover { opacity: 0.7; }
+
+  /* Divider */
+  .rule { border: none; border-top: 1px solid var(--border); }
+  .rule-light { border: none; border-top: 1px solid var(--border-light); }
+
+  /* ============================================================
+     NAV
+  ============================================================ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    transition: background var(--transition);
+  }
+  nav.scrolled { background: rgba(10,10,10,0.95); backdrop-filter: blur(12px); }
+  .nav-logo {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--accent); opacity: 1; }
+
+  .nav-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 4px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--black);
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      z-index: 99;
+    }
+    .nav-links.open a { font-size: 1rem; letter-spacing: 0.15em; }
+    .nav-menu-btn { display: block; z-index: 101; }
+  }
+
+  /* ============================================================
+     HERO
+  ============================================================ */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 40px 80px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-top-rule {
+    position: absolute;
+    top: 100px;
+    left: 40px;
+    right: 40px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .hero-index {
+    position: absolute;
+    top: 120px;
+    left: 40px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero-content { max-width: 1400px; margin: 0 auto; width: 100%; }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 14rem);
+    line-height: 0.88;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 48px;
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-title-block .label { margin-bottom: 10px; }
+  .hero-title-block h2 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    color: var(--white);
+  }
+
+  .hero-positioning {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--white);
+    opacity: 0.85;
+  }
+
+  .hero-scroll {
+    text-align: right;
+  }
+  .hero-scroll .label { display: block; margin-bottom: 8px; }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: var(--muted);
+    margin-left: auto;
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.6); }
+  }
+
+  @media (max-width: 768px) {
+    #home { padding: 0 24px 60px; }
+    .hero-top-rule, .hero-index { left: 24px; right: 24px; }
+    .hero-name { font-size: clamp(3.5rem, 16vw, 6rem); margin-bottom: 32px; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 24px; }
+    .hero-scroll { text-align: left; }
+    .scroll-line { margin-left: 0; }
+  }
+
+  /* ============================================================
+     SECTION CHROME
+  ============================================================ */
+  section { padding: 100px 0; }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header .label { margin-bottom: 12px; }
+
+  @media (max-width: 768px) {
+    section { padding: 72px 0; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+
+  /* ============================================================
+     SELECTED WORK
+  ============================================================ */
+  #work { background: var(--black); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .filter-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 18px;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: var(--font-sans);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2px;
+  }
+
+  .work-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--charcoal);
+    transition: opacity var(--transition);
+  }
+  .work-item.hidden { display: none; }
+
+  .work-item:nth-child(1) { grid-column: span 8; grid-row: span 2; }
+  .work-item:nth-child(2) { grid-column: span 4; }
+  .work-item:nth-child(3) { grid-column: span 4; }
+  .work-item:nth-child(4) { grid-column: span 5; }
+  .work-item:nth-child(5) { grid-column: span 4; }
+  .work-item:nth-child(6) { grid-column: span 3; }
+
+  .work-item-inner {
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-item:nth-child(1) .work-item-inner { aspect-ratio: 16/9; min-height: 480px; }
+
+  .work-item-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    font-family: var(--font-display);
+    font-size: 5rem;
+    letter-spacing: -0.05em;
+    opacity: 0.12;
+  }
+  .work-item:hover .work-item-bg { transform: scale(1.04); }
+
+  .work-item-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    transform: translateY(0);
+    transition: all var(--transition);
+  }
+
+  .work-item-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .work-item-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .work-item:nth-child(1) .work-item-title { font-size: 2rem; }
+
+  .work-item-meta {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .work-item-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all var(--transition);
+  }
+  .work-item:hover .work-item-cta { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    .work-item:nth-child(1) { grid-column: span 12; grid-row: span 1; }
+    .work-item:nth-child(2) { grid-column: span 6; }
+    .work-item:nth-child(3) { grid-column: span 6; }
+    .work-item:nth-child(4) { grid-column: span 4; }
+    .work-item:nth-child(5) { grid-column: span 4; }
+    .work-item:nth-child(6) { grid-column: span 4; }
+  }
+  @media (max-width: 768px) {
+    .work-grid { grid-template-columns: 1fr; }
+    .work-item, .work-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  }
+
+  /* ============================================================
+     CASE STUDY MODAL
+  ============================================================ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 200;
+    overflow-y: auto;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .modal-overlay.open {
+    display: block;
+  }
+  .modal-overlay.visible {
+    opacity: 1;
+  }
+
+  .modal {
+    min-height: 100vh;
+    background: var(--black);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 60px 80px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .modal-overlay.visible .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: fixed;
+    top: 24px; right: 32px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--white);
+    width: 44px; height: 44px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    z-index: 201;
+  }
+  .modal-close:hover { background: var(--white); color: var(--black); }
+
+  .modal-category { margin-bottom: 24px; }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .modal-meta {
+    display: flex;
+    gap: 40px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+  .modal-meta-item .label { margin-bottom: 4px; }
+  .modal-meta-item span { font-size: 0.9rem; }
+
+  .case-section { margin-bottom: 56px; }
+  .case-section h3 {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .case-section p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,242,238,0.85);
+    font-weight: 300;
+  }
+  .case-section p + p { margin-top: 16px; }
+
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px;
+    margin: 32px 0;
+  }
+  .metric-block {
+    background: var(--charcoal);
+    padding: 28px 24px;
+  }
+  .metric-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .metric-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  .strategy-diagram {
+    background: var(--charcoal);
+    padding: 40px;
+    margin: 32px 0;
+    border-left: 2px solid var(--accent);
+  }
+  .strategy-diagram h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  .arrow-chain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: center;
+  }
+  .chain-step {
+    background: var(--mid);
+    padding: 12px 20px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .chain-arrow {
+    color: var(--accent);
+    padding: 0 8px;
+    font-size: 0.9rem;
+  }
+
+  .placeholder-box {
+    border: 1px dashed var(--border);
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 24px 0;
+  }
+
+  .takeaway-box {
+    background: var(--white);
+    color: var(--black);
+    padding: 36px;
+    margin-top: 56px;
+  }
+  .takeaway-box .label { color: var(--muted); margin-bottom: 12px; }
+  .takeaway-box p {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--black);
+  }
+
+  @media (max-width: 768px) {
+    .modal { padding: 80px 24px 60px; }
+  }
+
+  /* ============================================================
+     APPROACH
+  ============================================================ */
+  #approach { background: var(--charcoal); }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .approach-intro { position: sticky; top: 120px; }
+  .approach-intro .display-md { margin: 20px 0 32px; }
+  .approach-intro p { color: rgba(245,242,238,0.7); line-height: 1.75; }
+
+  .approach-steps { }
+
+  .approach-step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all var(--transition);
+  }
+  .approach-step:first-child { border-top: 1px solid var(--border); }
+  .approach-step:hover { padding-left: 8px; }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+  .step-content h3 {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .step-content p {
+    color: rgba(245,242,238,0.65);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1024px) {
+    .approach-grid { grid-template-columns: 1fr; gap: 48px; }
+    .approach-intro { position: static; }
+  }
+
+  /* ============================================================
+     ABOUT
+  ============================================================ */
+  #about { background: var(--black); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .about-body { }
+  .about-body .display-md { margin-bottom: 36px; }
+  .about-body p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(245,242,238,0.8);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .capabilities-block { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
+  .capabilities-block .label { margin-bottom: 24px; }
+  .cap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .cap-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: rgba(245,242,238,0.75);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all var(--transition);
+  }
+  .cap-item:hover { color: var(--white); padding-left: 6px; }
+  .cap-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+  .about-sidebar {}
+  .experience-timeline { margin-top: 0; }
+  .exp-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-company {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .exp-role {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .exp-dates { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+  .exp-desc { font-size: 0.85rem; color: rgba(245,242,238,0.6); line-height: 1.65; }
+
+  .resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 14px 28px;
+    border: 1px solid var(--white);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all var(--transition);
+    font-weight: 500;
+  }
+  .resume-link:hover { background: var(--white); color: var(--black); opacity: 1; }
+
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+  }
+
+  /* ============================================================
+     THE LAB
+  ============================================================ */
+  #lab { background: var(--charcoal); }
+
+  .lab-intro { max-width: 640px; margin-bottom: 64px; }
+  .lab-intro p { color: rgba(245,242,238,0.65); line-height: 1.75; margin-top: 20px; }
+
+  .lab-featured {
+    background: var(--black);
+    padding: 56px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .lab-featured::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.4s ease;
+    transform-origin: bottom;
+  }
+  .lab-featured:hover::before { transform: scaleY(1); }
+  .lab-featured:hover { padding-left: 64px; }
+
+  .lab-featured .label { margin-bottom: 16px; color: var(--accent); }
+  .lab-featured h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+  .lab-featured p { color: rgba(245,242,238,0.65); font-size: 0.95rem; line-height: 1.75; max-width: 560px; }
+
+  .lab-featured .lab-expand {
+    display: none;
+    margin-top: 32px;
+  }
+  .lab-featured.expanded .lab-expand { display: block; }
+  .lab-featured.expanded { padding-left: 64px; }
+
+  .lab-expand-section { margin-bottom: 32px; }
+  .lab-expand-section h4 {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .lab-expand-section p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(245,242,238,0.75);
+  }
+  .lab-expand-section ul {
+    list-style: none;
+    padding: 0;
+  }
+  .lab-expand-section li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: rgba(245,242,238,0.7);
+    display: flex;
+    gap: 12px;
+  }
+  .lab-expand-section li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+
+  .lab-expand-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    color: var(--white);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    padding: 0;
+  }
+
+  @media (max-width: 768px) {
+    .lab-featured { padding: 36px 28px; }
+    .lab-featured:hover, .lab-featured.expanded { padding-left: 36px; }
+  }
+
+  /* ============================================================
+     CONTACT
+  ============================================================ */
+  #contact { background: var(--black); padding: 100px 0 80px; border-top: 1px solid var(--border); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+
+  .contact-heading .display-lg { margin: 20px 0; }
+  .contact-heading p { color: rgba(245,242,238,0.6); max-width: 380px; line-height: 1.75; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all var(--transition);
+  }
+  .contact-link:first-child { border-top: 1px solid var(--border); }
+  .contact-link:hover { padding-left: 8px; }
+  .contact-link-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .contact-link-value { font-size: 0.95rem; color: var(--white); }
+  .contact-link-arrow { color: var(--accent); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 48px;
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-bottom span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  /* ============================================================
+     ANIMATIONS
+  ============================================================ */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.in-view { opacity: 1; transform: translateY(0); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">DC</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#work" onclick="closeMenu()">Work</a></li>
+    <li><a href="#approach" onclick="closeMenu()">Approach</a></li>
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#lab" onclick="closeMenu()">The Lab</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <button class="nav-menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-top-rule"></div>
+  <div class="hero-index label">Brand & Creative Strategy</div>
+  <div class="hero-content">
+    <h1 class="hero-name">Daetrius<br>Craig</h1>
+    <div class="hero-bottom">
+      <div class="hero-title-block">
+        <div class="label">Role</div>
+        <h2>Brand & Creative Strategist<br>Atlanta, GA</h2>
+      </div>
+      <div class="hero-positioning">
+        I build brands at the intersection of culture, creativity, and commerce.
+      </div>
+      <div class="hero-scroll">
+        <span class="label">Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section id="work">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div>
+        <div class="label">Selected Work</div>
+        <div class="display-md" style="margin-top:12px;">Case Studies</div>
+      </div>
+      <div class="label" style="text-align:right;">2020 — 2026</div>
+    </div>
+
+    <div class="filter-bar fade-up">
+      <button class="filter-btn active" onclick="filterWork('all', this)">All</button>
+      <button class="filter-btn" onclick="filterWork('sports', this)">Sports</button>
+      <button class="filter-btn" onclick="filterWork('brand', this)">Brand Strategy</button>
+      <button class="filter-btn" onclick="filterWork('cultural', this)">Cultural Marketing</button>
+      <button class="filter-btn" onclick="filterWork('entertainment', this)">Entertainment</button>
+      <button class="filter-btn" onclick="filterWork('ip', this)">Original IP</button>
+    </div>
+
+    <div class="work-grid fade-up">
+
+      <!-- Case 01: Jingle Hoops -->
+      <div class="work-item" data-categories="sports brand cultural" onclick="openModal('jingle')">
+        <div class="work-item-inner" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+          <div class="work-item-bg">JH</div>
+        </div>
+        <div class="work-item-overlay">
+          <div class="work-item-cat">Sports · Cultural Marketing · Creative Strategy</div>
+          <div class="work-item-title">PrizePicks: Jingle Hoops</div>
+          <div class="work-item-meta">2024 · Druski, Joe Budden, BigXthaPlug</div>
+          <div class="work-item-cta">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- Case 02: Allen Iverson -->
+      <div class="work-item" data-categories="brand sports" onclick="openModal('iverson')">
+        <div class="work-item-inner" style="background: linear-gradient(135deg, #2d1b00 0%, #4a2f00 100%);">
+          <div class="work-item-bg">AI</div>
+        </div>
+        <div class="work-item-overlay">
+          <div class="work-item-cat">Brand Marketing · Cultural Strategy</div>
+          <div class="work-item-title">PrizePicks × Allen Iverson</div>
+          <div class="work-item-meta">2026 · Multi-Platform Talent Campaign</div>
+          <div class="work-item-cta">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- Case 03: Damii x Adidas -->
+      <div class="work-item" data-categories="cultural brand" onclick="openModal('damii')">
+        <div class="work-item-inner" style="background: linear-gradient(135deg, #0d1f0d 0%, #1a3a1a 100%);">
+          <div class="work-item-bg">×</div>
+        </div>
+        <div class="work-item-overlay">
+          <div class="work-item-cat">Cultural Strategy · Fashion · International</div>
+          <div class="work-item-title">Damii × Adidas Lagos</div>
+          <div class="work-item-meta">2026 · Creator Positioning</div>
+          <div class="work-item-cta">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- Case 04: IDK -->
+      <div class="work-item" data-categories="entertainment cultural" onclick="openModal('idk')">
+        <div class="work-item-inner" style="background: linear-gradient(135deg, #1a0a1a 0%, #3d1f3d 100%);">
+          <div class="work-item-bg">IDK</div>
+        </div>
+        <div class="work-item-overlay">
+          <div class="work-item-cat">Narrative Strategy · Artist Marketing</div>
+          <div class="work-item-title">IDK: Beyond the Record</div>
+          <div class="work-item-meta">2026 · "Welcome" feat. Eminem</div>
+          <div class="work-item-cta">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- Case 05: Bloodlines -->
+      <div class="work-item" data-categories="sports brand" onclick="openModal('scoot')">
+        <div class="work-item-inner" style="background: linear-gradient(135deg, #001a0a 0%, #003d1a 100%);">
+          <div class="work-item-bg">SH</div>
+        </div>
+        <div class="work-item-overlay">
+          <div class="work-item-cat">Sports · Brand Partnerships · Digital Activation</div>
+          <div class="work-item-title">Scoot Henderson × Bird</div>
+          <div class="work-item-meta">2021–2022 · Parlay Sports & Entertainment</div>
+          <div class="work-item-cta">View Case Study →</div>
+        </div>
+      </div>
+
+      <!-- Case 06: Falcons Spec -->
+      <div class="work-item" data-categories="sports brand cultural ip" onclick="openModal('falcons')">
+        <div class="work-item-inner" style="background: linear-gradient(135deg, #1a0a00 0%, #3d2000 100%);">
+          <div class="work-item-bg">ATL</div>
+        </div>
+        <div class="work-item-overlay">
+          <div class="work-item-cat">Independent Concept · NFL Brand Strategy</div>
+          <div class="work-item-title">Beyond Sunday</div>
+          <div class="work-item-meta">Atlanta Falcons · Speculative Strategy</div>
+          <div class="work-item-cta">View Concept →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div>
+        <div class="label">Process</div>
+        <div class="display-md" style="margin-top:12px;">How I Think</div>
+      </div>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-intro fade-up">
+        <div class="label">Strategic Philosophy</div>
+        <div class="display-md">Every brand problem is a cultural problem first.</div>
+        <p>My work starts with understanding what's actually happening in culture — not what brands think is happening. From there, I find the gap between where a brand is and where its audience is moving, and I build toward that intersection.</p>
+      </div>
+      <div class="approach-steps fade-up">
+        <div class="approach-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Understand the Business Objective</h3>
+            <p>What is the brand actually trying to accomplish? Growth, retention, repositioning, relevance — the answer shapes everything that follows. Without clarity here, strategy is decoration.</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Identify the Audience & Cultural Context</h3>
+            <p>Who is the audience, and what is the broader cultural conversation they're in? Not demographics — behaviors, values, tensions, and the narratives they already believe.</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Uncover the Strategic Opportunity</h3>
+            <p>Where does the brand's objective align with where culture is moving? That intersection — when it's real, not forced — is where durable relevance lives.</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Develop the Narrative & Creative Direction</h3>
+            <p>What is the story, and what does it look, sound, and feel like? A strong strategy without a compelling creative translation is a document, not a campaign.</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h3>Identify the Right Partners & Channels</h3>
+            <p>Who should deliver this story — and where? Talent, platforms, formats, and timing are strategic decisions, not production ones. The wrong messenger kills the right message.</p>
+          </div>
+        </div>
+        <div class="approach-step">
+          <div class="step-num">06</div>
+          <div class="step-content">
+            <h3>Execute & Evaluate</h3>
+            <p>How do we measure what actually matters? Not just views and clicks — brand affinity, cultural share of voice, and downstream commercial indicators. Learning informs the next brief.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div>
+        <div class="label">Background</div>
+        <div class="display-md" style="margin-top:12px;">About</div>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-body fade-up">
+        <div class="display-md">I understand culture from the inside. That's the job.</div>
+        <br>
+        <p>I grew up in Atlanta at the intersection of hip-hop, sports, and enterprise — which means I was trained by the city before I was trained by any organization. That background became my competitive advantage: I understand how cultural movements form, how talent shapes brand perception, and how consumer behavior shifts before it becomes a trend report.</p>
+        <p>Over the past seven years, I've operated across brand partnerships, talent strategy, creative campaigns, and original IP — building work that required me to understand the business objectives of partners like PrizePicks, the creative requirements of artists and entertainers, and the cultural context in which all of it lands.</p>
+        <p>At PrizePicks, I helped build a brand marketing function that reached millions through culturally relevant talent partnerships — scouting emerging figures like BigXthaPlug before mainstream recognition, securing multi-six-figure deals with established names like Marshawn Lynch and Allen Iverson, and contributing to campaigns that generated eight-figure media reach.</p>
+        <p>Through CraigStone, I've developed careers and brokered deals across entertainment, sports, and consumer brands — placing a Grammy-nominated artist into Roc Nation Publishing, an actor into MLP team ownership, and brokering IP to the production team behind <em>They Cloned Tyrone</em>.</p>
+        <p>I'm not a marketer who learned about culture. I'm someone from culture who learned how to build brands inside it.</p>
+
+        <div class="capabilities-block">
+          <div class="label">Core Capabilities</div>
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-dot"></span>Brand Strategy & Positioning</div>
+            <div class="cap-item"><span class="cap-dot"></span>Cultural Marketing & Audience Intelligence</div>
+            <div class="cap-item"><span class="cap-dot"></span>Talent Partnerships & Deal Structuring</div>
+            <div class="cap-item"><span class="cap-dot"></span>Integrated Campaign Development</div>
+            <div class="cap-item"><span class="cap-dot"></span>Narrative & Creative Direction</div>
+            <div class="cap-item"><span class="cap-dot"></span>Creator & Entertainment Strategy</div>
+            <div class="cap-item"><span class="cap-dot"></span>Original IP Development</div>
+            <div class="cap-item"><span class="cap-dot"></span>Partnership & Revenue Strategy</div>
+          </div>
+        </div>
+
+        <a href="#contact" class="resume-link">Request Resume PDF →</a>
+      </div>
+
+      <div class="about-sidebar fade-up">
+        <div class="label" style="margin-bottom:0;">Experience</div>
+        <div class="experience-timeline">
+          <div class="exp-item">
+            <div class="exp-company">PrizePicks</div>
+            <div class="exp-role">Brand Partnerships & Talent Relations</div>
+            <div class="exp-dates">2023 — 2026 · Atlanta, GA</div>
+            <div class="exp-desc">Led high-profile talent campaigns, scouted and signed emerging cultural figures, and contributed to integrated marketing initiatives generating eight-figure media reach.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">CraigStone</div>
+            <div class="exp-role">Founder</div>
+            <div class="exp-dates">2019 — Present · Atlanta, GA</div>
+            <div class="exp-desc">Boutique agency representing artists, actors, and creators — with active relationships across Roc Nation, UTA, 3 Arts, Empire, Sony Music Nashville, Starz, Netflix, Paramount, and Adidas.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">CraigStone — Active Consulting</div>
+            <div class="exp-role">Entertainment Strategy & Artist Marketing</div>
+            <div class="exp-dates">2026 — Present · Atlanta, GA</div>
+            <div class="exp-desc">Strategic advisory for select clients including IDK. Supporting the rollout of his Eminem collaboration "Welcome," which charted No. 2 in New Zealand and No. 24 on UK Downloads in its first week.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">Parlay Sports & Entertainment</div>
+            <div class="exp-role">Brand & Media Managing Partner</div>
+            <div class="exp-dates">2020 — 2022 · Atlanta, GA</div>
+            <div class="exp-desc">Co-managed brand and media operations supporting $250M+ in NBA player contracts. Developed brand partnerships with Intuit TurboTax and Bird Scooters.</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">111 Partners</div>
+            <div class="exp-role">Partner</div>
+            <div class="exp-dates">Ongoing · Atlanta, GA</div>
+            <div class="exp-desc">Co-founder of an audience intelligence and growth infrastructure venture.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px; padding-top:28px; border-top:1px solid var(--border);">
+          <div class="label" style="margin-bottom:12px;">Education</div>
+          <div style="font-size:0.85rem; color:rgba(245,242,238,0.6); line-height:1.65;">
+            Morehouse College — Business / Marketing, 2012<br><br>
+            Atlanta, Georgia — developed through the city's music and entertainment industry infrastructure from age 12.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LAB -->
+<section id="lab">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div>
+        <div class="label">Independent Thinking</div>
+        <div class="display-md" style="margin-top:12px;">The Lab</div>
+      </div>
+    </div>
+    <div class="lab-intro fade-up">
+      <p>Speculative strategy, original concepts, and independent brand thinking — developed outside of client relationships. This is where I explore ideas before the brief exists.</p>
+    </div>
+
+    <!-- Falcons Concept -->
+    <div class="lab-featured fade-up" id="falconsLab">
+      <div class="label">Independent Concept · 2026 · NFL Brand Strategy</div>
+      <h3>Beyond Sunday: Building a Football Brand That Lives in Culture</h3>
+      <p>A strategic exploration of how the Atlanta Falcons can deepen cultural relevance beyond game day — building year-round relationships with existing fans and emerging audiences by going where Atlanta actually lives.</p>
+      <button class="lab-expand-toggle" onclick="toggleLab('falconsLab', this)">Read the Strategy <span>↓</span></button>
+      <div class="lab-expand" id="falconsLabContent">
+
+        <div class="lab-expand-section">
+          <h4>Disclaimer</h4>
+          <p>This is an independent strategic exploration by Daetrius Craig. It is not commissioned by or affiliated with the Atlanta Falcons or the NFL. All research draws from public sources. It is presented as speculative strategy to demonstrate brand thinking.</p>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>The Central Question</h4>
+          <p>How might an NFL franchise deepen its emotional and cultural relevance beyond game day — creating stronger year-round relationships with existing and emerging fans?</p>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>Brand & Cultural Landscape</h4>
+          <p>The Atlanta Falcons are one of the NFL's most culturally positioned franchises — based in a city that has defined American music, food, fashion, and language for 30 years. Atlanta is not just a market; it is a cultural origin point. The Falcons have natural access to that credibility. The challenge is not awareness — it's depth. The question is whether the brand is living in Atlanta's culture or sitting adjacent to it.</p>
+          <p>The NFL has increasingly recognized that the most valuable fanbase extension happens between Sundays. Teams like the Kansas City Chiefs, San Francisco 49ers, and Dallas Cowboys have built year-round cultural presence through consistent narrative, smart partnership, and media investment. Atlanta has the raw material to do this at a different frequency — rooted in a city that the country already looks to for cultural cues.</p>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>Audience Insight</h4>
+          <ul>
+            <li>Atlanta's core cultural consumer — age 18 to 35 — engages with the NFL most intensely through music, fashion, and creator content, not just game coverage.</li>
+            <li>The growth fanbase for NFL teams increasingly lives on platforms shaped by entertainment, not sports — TikTok, YouTube, and creator-led content outperform traditional sports media with younger demographics.</li>
+            <li>Atlanta has a younger demographic skew than most NFL markets, with one of the fastest-growing cities in the country. This is an audience being formed, not retained.</li>
+            <li>Casual fans respond to cultural identity, not statistics. The team's perceived cultural positioning influences fan adoption decisions more than win-loss record for this segment.</li>
+          </ul>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>Strategic Opportunity</h4>
+          <p>The Falcons can position themselves as the official team of Atlanta's creative class — not through celebrity appearances and merchandise drops, but by genuinely investing in the fabric of the city's cultural ecosystem: music, food, fashion, local enterprise, and community builders.</p>
+          <p>This isn't a campaign. It's a long-term brand posture. The commercial applications — ticket conversion, merchandise, sponsorship value, and first-party audience growth — follow when the cultural credibility is real.</p>
+
+          <div class="strategy-diagram">
+            <h4>The Strategic Chain</h4>
+            <div class="arrow-chain">
+              <div class="chain-step">Cultural Investment</div>
+              <div class="chain-arrow">→</div>
+              <div class="chain-step">Community Identity</div>
+              <div class="chain-arrow">→</div>
+              <div class="chain-step">Emotional Affinity</div>
+              <div class="chain-arrow">→</div>
+              <div class="chain-step">Year-Round Engagement</div>
+              <div class="chain-arrow">→</div>
+              <div class="chain-step">Commercial Outcomes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>Brand Thesis</h4>
+          <p><em>"Rise Different."</em> — Atlanta doesn't follow trends. It sets them. The Falcons can embody that same posture: a franchise that earns its place in culture through originality, community, and consistency — not marketing spend.</p>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>Three Activation Concepts</h4>
+
+          <div style="margin:20px 0 32px; padding:24px; background:var(--black);">
+            <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Concept 01</div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:12px;">Atlanta Originals</div>
+            <p style="font-size:0.9rem;line-height:1.75;color:rgba(245,242,238,0.7);">A year-round platform spotlighting Atlanta-born creators, chefs, designers, musicians, and entrepreneurs — presented by the Falcons. Not a partnership with existing celebrities. A genuine discovery platform for the city's emerging creative class. Each activation runs in-stadium, online, and in the community. Business objective: build first-party audience of Atlanta's culturally active 18–35 demographic. Metric: audience growth, brand affinity scores, and sponsor integration value.</p>
+          </div>
+
+          <div style="margin:0 0 32px; padding:24px; background:var(--black);">
+            <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Concept 02</div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:12px;">The Flock Report</div>
+            <p style="font-size:0.9rem;line-height:1.75;color:rgba(245,242,238,0.7);">A franchise-owned editorial and audio property covering the Falcons from a cultural lens — not a highlight reel, but a point of view. Weekly content covering team culture, music, food, fashion, and city life alongside football. Creator-led, editorially independent, and deeply Atlanta. Business objective: build a media property with its own audience, not dependent on game day cycles. Metric: subscriber growth, episode retention, and cross-platform audience conversion.</p>
+          </div>
+
+          <div style="margin:0 0 20px; padding:24px; background:var(--black);">
+            <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Concept 03</div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:12px;">Block By Block</div>
+            <p style="font-size:0.9rem;line-height:1.75;color:rgba(245,242,238,0.7);">A community investment initiative in which the Falcons adopt five Atlanta neighborhoods per season — not through charity, but through direct economic investment: funding local businesses, supporting emerging entrepreneurs, hosting neighborhood-level activations. Tie the initiative to player involvement, local storytelling, and genuine long-term relationships. Business objective: build cultural credibility that advertising cannot manufacture. Metric: brand sentiment in key zip codes, local press coverage, and community partnership conversion.</p>
+          </div>
+        </div>
+
+        <div class="lab-expand-section">
+          <h4>Success Metrics</h4>
+          <ul>
+            <li>Brand affinity scores among Atlanta's 18–35 demographic</li>
+            <li>Year-over-year first-party audience growth</li>
+            <li>Fan engagement rates outside game day windows</li>
+            <li>Merchandise performance tied to cultural initiatives</li>
+            <li>Sponsorship value increase from cultural programming</li>
+            <li>Ticket conversion among new cultural audience segments</li>
+            <li>Local media coverage volume and tone</li>
+          </ul>
+        </div>
+
+        <div class="takeaway-box">
+          <div class="label">Strategic Takeaway</div>
+          <p>"The Falcons don't need to find culture. They're already standing in the city that made it. The question is whether they invest in that relationship or continue to borrow from it."</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Supporting Work Expandables -->
+    <div style="margin-top:2px;">
+      <div class="lab-featured fade-up" id="supportingLab">
+        <div class="label">Supporting Work · 2020 — 2026</div>
+        <h3>Additional Work</h3>
+        <p>Selected projects across creator campaigns, artist marketing, and sports entertainment development.</p>
+        <button class="lab-expand-toggle" onclick="toggleLab('supportingLab', this)">View Work <span>↓</span></button>
+        <div class="lab-expand">
+          <div class="lab-expand-section">
+            <h4>Creator Campaigns — PrizePicks</h4>
+            <ul>
+              <li>NELK Boys partnership campaign — integrated creator content with the PrizePicks platform, targeting the brand's 18–30 male sports audience.</li>
+              <li>Lil Yachty and YG collaborations — music and entertainment crossover campaigns extending the brand into hip-hop audience segments.</li>
+            </ul>
+          </div>
+          <div class="lab-expand-section">
+            <h4>CraigStone Artist Marketing</h4>
+            <ul>
+              <li>Eric Bellinger campaign — 30-city national tour strategy resulting in 20+ sold-out dates and a 35% increase in streaming consumption during the campaign window.</li>
+              <li>Supafriendz (5x Grammy-nominated) — placement strategy and industry relationship management across Chris Brown, Justin Bieber, H.E.R., and Coco Jones projects.</li>
+              <li>Myles Truitt, Shalom Obiago, Ryan Henry Knight — brand and media campaign oversight across Starz BMF, Netflix, Amazon, and an Adidas documentary property.</li>
+            </ul>
+          </div>
+          <div class="lab-expand-section">
+            <h4>Parlay Sports & Entertainment</h4>
+            <ul>
+              <li>Brand development and digital activations with Intuit TurboTax and Bird Scooters — supporting a roster that included Fred VanVleet, Scoot Henderson, and Malik Beasley.</li>
+            </ul>
+          </div>
+          <div class="lab-expand-section">
+            <h4>The Streamer Open (In Development)</h4>
+            <p style="font-size:0.9rem;line-height:1.75;color:rgba(245,242,238,0.7);">A digital-first head-to-head sports and creator entertainment property in development. Concept positions streaming creators in a competitive sports format — building the intersection of gaming culture, sports entertainment, and audience participation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-heading fade-up">
+        <div class="label">Get in Touch</div>
+        <div class="display-lg">Let's Work<br><em>Together</em></div>
+        <p>Available for brand strategy, creative direction, cultural marketing, and partnership advisory — for direct employment or consulting engagement.</p>
+      </div>
+      <div class="contact-links fade-up">
+        <a href="mailto:DJC@thecraigendeavors.com" class="contact-link">
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">DJC@thecraigendeavors.com</div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://linkedin.com/in/daetriuscraig" target="_blank" rel="noopener" class="contact-link">
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/daetriuscraig</div>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <div class="contact-link">
+          <div>
+            <div class="contact-link-label">Location</div>
+            <div class="contact-link-value">Atlanta, GA</div>
+          </div>
+        </div>
+        <a href="mailto:DJC@thecraigendeavors.com?subject=Resume Request" class="contact-link">
+          <div>
+            <div class="contact-link-label">Resume</div>
+            <div class="contact-link-value">Request PDF</div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Daetrius Craig</span>
+      <span>Brand & Creative Strategist · Atlanta, GA</span>
+      <span>Built for direct & consulting engagements</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CASE STUDY MODALS
+============================================================ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CASE STUDY DATA
+============================================================ -->
+<script>
+const CASES = {
+
+  jingle: {
+    category: 'Sports · Cultural Marketing · Creative Strategy',
+    title: 'PrizePicks: Jingle Hoops',
+    year: '2024',
+    client: 'PrizePicks',
+    role: 'Brand Partnerships & Talent Relations',
+    body: `
+      <div class="case-section">
+        <h3>Context</h3>
+        <p>PrizePicks is a daily fantasy sports platform competing in a crowded market where brand differentiation depends on cultural relevance, not product features alone. The holiday season represents a peak acquisition window for sports entertainment brands.</p>
+      </div>
+      <div class="case-section">
+        <h3>Brand Challenge</h3>
+        <p>How do you cut through seasonal noise and reach a sports audience — particularly younger, hip-hop-adjacent consumers — in a way that feels entertaining rather than transactional?</p>
+      </div>
+      <div class="case-section">
+        <h3>Audience & Cultural Insight</h3>
+        <p>The target audience occupies a space where sports and hip-hop are not separate interests — they're the same conversation. Humor is the currency. Authenticity is the filter. Talent that feels native to that world opens doors that traditional sports marketing cannot.</p>
+      </div>
+      <div class="case-section">
+        <h3>Creative Direction</h3>
+        <p>Jingle Hoops leaned into entertainment, humor, and cultural familiarity — anchored by talent that the audience actually follows. Druski, Joe Budden, and BigXthaPlug weren't cast because they were available. They were cast because they're fluent in the cultural language of the audience.</p>
+      </div>
+      <div class="case-section">
+        <h3>My Contribution</h3>
+        <p>I contributed to the talent evaluation process, creative performance assessment, and coordination within the brand marketing workflow. This was collaborative work — my role involved operating within the talent-led brand marketing process, supporting decisions on talent fit, creative alignment, and campaign evaluation.</p>
+        <p>BigXthaPlug's inclusion was particularly significant — scouted and secured for his first national commercial appearance, before mainstream recognition caught up to what the audience already knew.</p>
+      </div>
+      <div class="metric-row">
+        <div class="metric-block">
+          <div class="metric-num">5.2M+</div>
+          <div class="metric-label">Views, First Week</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">+40%</div>
+          <div class="metric-label">Brand Social Engagement</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">ESPN</div>
+          <div class="metric-label">National Coverage</div>
+        </div>
+      </div>
+      <div class="case-section">
+        <h3>Strategic Takeaway</h3>
+      </div>
+      <div class="takeaway-box">
+        <div class="label">Takeaway</div>
+        <p>"The right talent doesn't amplify a campaign — they legitimize it. BigXthaPlug's inclusion wasn't a casting decision. It was a cultural positioning decision."</p>
+      </div>
+    `
+  },
+
+  iverson: {
+    category: 'Brand Marketing · Cultural Strategy · Talent Partnerships',
+    title: 'PrizePicks × Allen Iverson',
+    year: '2026',
+    client: 'PrizePicks',
+    role: 'Brand Partnerships & Talent Relations',
+    body: `
+      <div class="case-section">
+        <h3>Context</h3>
+        <p>Allen Iverson is one of the most culturally significant figures in NBA history — not just as a player, but as a symbol. His influence on fashion, music, and the relationship between sports and street culture is generational. For a brand like PrizePicks, securing Iverson isn't a media buy. It's a cultural positioning statement.</p>
+      </div>
+      <div class="case-section">
+        <h3>Brand Challenge</h3>
+        <p>PrizePicks needed to extend its cultural credibility beyond the core sports betting audience — reaching fans who connect to the emotional legacy of the game, not just the stats. The challenge was finding talent whose authenticity with that audience is undeniable, and structuring a deal that delivered real commercial impact.</p>
+      </div>
+      <div class="case-section">
+        <h3>Audience & Cultural Insight</h3>
+        <p>Iverson's audience spans generations. The 35-to-50 demographic that grew up watching him play holds significant disposable income and a deep emotional connection to his legacy. The younger audience knows him through fashion, culture, and his status as an icon — not just highlight reels. A campaign with Iverson operates in both spaces simultaneously.</p>
+      </div>
+      <div class="case-section">
+        <h3>My Contribution</h3>
+        <p>I negotiated the multi-six-figure talent deal with Allen Iverson and helped manage the partnership through execution — coordinating across the brand, creative, and media teams to ensure the campaign delivered against its commercial objectives. The deal required navigating executive-level relationships with agencies and representation to reach terms that worked for both sides.</p>
+      </div>
+      <div class="metric-row">
+        <div class="metric-block">
+          <div class="metric-num">8-fig</div>
+          <div class="metric-label">Media Reach</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">10M+</div>
+          <div class="metric-label">Cumulative Impressions</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">Multi</div>
+          <div class="metric-label">Platform Distribution</div>
+        </div>
+      </div>
+      <div class="case-section">
+        <h3>Why It Matters Strategically</h3>
+        <p>The Iverson deal demonstrates something beyond campaign execution — it reflects deal-making instinct. Securing a talent of Iverson's stature requires understanding not just his commercial value, but his cultural value, and communicating that alignment compellingly enough to close. That's brand strategy expressed through negotiation.</p>
+      </div>
+      <div class="takeaway-box">
+        <div class="label">Takeaway</div>
+        <p>"The right deal doesn't just deliver reach — it delivers credibility. Allen Iverson's presence in a PrizePicks campaign isn't about impressions. It's about what the association communicates about the brand."</p>
+      </div>
+    `
+  },
+
+  damii: {
+    category: 'Cultural Strategy · Fashion · International Brand Partnerships',
+    title: 'Damii × Adidas Lagos',
+    year: '2026',
+    client: 'CraigStone / Damii',
+    role: 'Strategy & Creator Positioning',
+    body: `
+      <div class="case-section">
+        <h3>Context</h3>
+        <p>Damii is an Atlanta-based creator of Nigerian heritage, with an audience built primarily through streaming and digital content. The strategic question was how to broaden his identity — and his commercial value — beyond the content creator category, while making his cultural background a competitive advantage, not a footnote.</p>
+      </div>
+      <div class="case-section">
+        <h3>The Setup — NYC Fashion Week</h3>
+        <p>Weeks before the Lagos activation existed on paper, I developed a deliberate positioning strategy for Damii at New York Fashion Week: place him in Adidas consistently, in the right spaces, with the right visual language. The goal wasn't a one-off appearance — it was to create a documented cultural footprint that could be reverse-engineered into a brand relationship.</p>
+        <p>Fashion Week was not the destination. It was the evidence. The attention Damii generated while wearing Adidas in those spaces became the brief I brought back to the brand — proof that the audience relationship already existed, and that an activation would land authentically, not as an ad.</p>
+        <div class="strategy-diagram">
+          <h4>The Strategic Chain</h4>
+          <div class="arrow-chain">
+            <div class="chain-step">NYFW Placement</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Cultural Footprint</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Reverse-Engineered Brief</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Lagos Activation</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-section">
+        <h3>Why Lagos</h3>
+        <p>Damii's Nigerian roots made Lagos the right geography — not a market play, but a cultural homecoming. An Adidas activation in Lagos with a creator of Nigerian family isn't just a brand partnership. It's a statement about identity, diaspora, and the global reach of African creative culture. That specificity is what made the story sellable to Adidas and meaningful to Damii's audience.</p>
+      </div>
+      <div class="case-section">
+        <h3>My Role</h3>
+        <p>Strategy and creator positioning — developing the NYFW approach, building the brief from the attention it generated, and working with Damii to shape the Lagos activation into a story with cultural weight and commercial coherence.</p>
+      </div>
+      <div class="placeholder-box">[ Campaign imagery — available upon request ]</div>
+      <div class="takeaway-box">
+        <div class="label">Takeaway</div>
+        <p>"The Lagos deal didn't start in Lagos. It started in New York, six weeks earlier, with a deliberate decision about what Damii wore and where he stood. Brand relationships are built in the setup, not the pitch."</p>
+      </div>
+    `
+  },
+
+  idk: {
+    category: 'Narrative Strategy · Artist Marketing · Audience Development',
+    title: 'IDK: Beyond the Record',
+    year: '2026',
+    client: 'CraigStone — Active Consulting',
+    role: 'Strategic Advisory & Narrative Development',
+    body: `
+      <div class="case-section">
+        <h3>Context</h3>
+        <p>IDK's collaboration with Eminem — "Welcome" — represented one of the highest-profile features in hip-hop in 2026. The record generated immediate cultural attention. The strategic question was what to do with that attention beyond the song cycle.</p>
+      </div>
+      <div class="case-section">
+        <h3>The Strategic Opportunity</h3>
+        <p>A major collaborative record is an introduction, not an identity. The window it opens — with new listeners, press, and industry attention — closes fast if there's no broader narrative ready to receive that interest.</p>
+        <p>The opportunity with IDK was to use "Welcome" as an entry point into a larger human story about who he is, where he came from, and what he's building — making him emotionally legible to an audience that just discovered him.</p>
+      </div>
+      <div class="case-section">
+        <h3>My Thinking</h3>
+        <p>My advisory work focused on narrative development — how to frame IDK's story for the moment, what press and media opportunities could reinforce a larger arc, and how to position him as an artist with a full perspective rather than a feature credit.</p>
+        <p>Specific areas of focus: expanding the audience's understanding of the artist beyond "who is this guy on an Eminem record," developing press opportunities rooted in his personal story and creative purpose, and making his positioning emotionally relatable to audiences who care about more than the song.</p>
+      </div>
+      <div class="metric-row">
+        <div class="metric-block">
+          <div class="metric-num">#2</div>
+          <div class="metric-label">New Zealand Hot 40</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">#24</div>
+          <div class="metric-label">UK Downloads Chart</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">5.07M</div>
+          <div class="metric-label">Global Spotify Streams, Wk 1</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">22.3K</div>
+          <div class="metric-label">US Consumption Units, Wk 1</div>
+        </div>
+      </div>
+      <div class="case-section">
+        <h3>Important Note</h3>
+        <p>The campaign performance metrics above reflect the record's commercial performance during the period of advisory involvement. They should not be read as outcomes I produced — they represent the context in which the strategic advisory work occurred.</p>
+      </div>
+      <div class="takeaway-box">
+        <div class="label">Takeaway</div>
+        <p>"A record can chart. A narrative can build a career. The difference between a moment and a movement is whether the artist has a story ready when the door opens."</p>
+      </div>
+    `
+  },
+
+  scoot: {
+    category: 'Sports · Brand Partnerships · Digital Activation',
+    title: 'Scoot Henderson × Bird Scooters',
+    year: '2021–2022',
+    client: 'Parlay Sports & Entertainment',
+    role: 'Brand & Media Managing Partner',
+    body: `
+      <div class="case-section">
+        <h3>Context</h3>
+        <p>Parlay Sports & Entertainment was a brand and media operation supporting a roster of NBA players representing over $250M in combined contracts — including Scoot Henderson, Fred VanVleet, and Malik Beasley. The challenge was to extend their commercial value beyond traditional sports marketing, into brand partnerships that reflected who they were off the court.</p>
+      </div>
+      <div class="case-section">
+        <h3>The Scoot Henderson × Bird Partnership</h3>
+        <p>Scoot Henderson was an emerging player with a profile that extended well beyond basketball — tech-forward, culturally engaged, with an audience that cared about more than highlights. Bird Scooters was a brand looking to build credibility with a younger, urban consumer base. The partnership positioned Scoot as a spokesperson and ambassador at the intersection of sports, mobility, and city culture.</p>
+        <p>My role at Parlay involved developing the brand strategy framework for these kinds of non-traditional partnerships — identifying the right brand fits for each athlete, shaping the narrative that made the relationship make sense to both sides, and managing execution through the partnership lifecycle.</p>
+      </div>
+      <div class="case-section">
+        <h3>Digital Activation Strategy</h3>
+        <p>Digital activations across the Parlay roster — including the Bird partnership — contributed to a 15% revenue lift from digital programming during the period. The work required operating at the intersection of athlete brand management, content strategy, and commercial partnership development.</p>
+        <div class="strategy-diagram">
+          <h4>Partnership Framework</h4>
+          <div class="arrow-chain">
+            <div class="chain-step">Athlete Positioning</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Brand Fit Analysis</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Narrative Development</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Digital Activation</div>
+          </div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-block">
+          <div class="metric-num">$250M+</div>
+          <div class="metric-label">Combined Client Contracts</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">+15%</div>
+          <div class="metric-label">Revenue Lift, Digital Activations</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num">Multi</div>
+          <div class="metric-label">Brand Partners (TurboTax, Bird)</div>
+        </div>
+      </div>
+      <div class="takeaway-box">
+        <div class="label">Takeaway</div>
+        <p>"The best athlete partnerships aren't about reach — they're about fit. Scoot Henderson and Bird worked because the story made sense before anyone saw the ad. That coherence is built in strategy, not production."</p>
+      </div>
+    `
+  },
+
+  falcons: {
+    category: 'Independent Concept · NFL Brand Strategy',
+    title: 'Beyond Sunday',
+    year: '2026',
+    client: 'Independent — Atlanta Falcons',
+    role: 'Speculative Strategy',
+    body: `
+      <div class="case-section" style="border:1px solid var(--border);padding:20px;margin-bottom:40px;">
+        <h3>Disclaimer</h3>
+        <p>This is an independent strategic exploration by Daetrius Craig. It is not commissioned by or affiliated with the Atlanta Falcons or the NFL. Research draws from public sources. It is presented as speculative strategy to demonstrate brand thinking at a franchise level.</p>
+      </div>
+      <div class="case-section">
+        <h3>The Central Question</h3>
+        <p>How might an NFL franchise deepen its emotional and cultural relevance beyond game day — creating stronger year-round relationships with existing fans and emerging audiences?</p>
+      </div>
+      <div class="case-section">
+        <h3>Brand & Cultural Landscape</h3>
+        <p>The Atlanta Falcons operate in one of the most culturally productive cities in the United States. Atlanta has defined American music, food, fashion, and language for 30 years — and that influence is accelerating, not slowing. The franchise has natural access to that cultural authority. The challenge is whether the brand is investing in that relationship or leveraging it on a transactional basis.</p>
+        <p>The NFL's most commercially successful franchises have built year-round cultural presence through consistent narrative, media investment, and genuine community ties. Atlanta has the raw material to do this at a different frequency — rooted in a city the country already looks to for cultural cues.</p>
+      </div>
+      <div class="case-section">
+        <h3>Audience Insight</h3>
+        <p>Atlanta's fastest-growing fan base is culturally active 18–35 year olds who engage with the NFL through music, fashion, and creator content as much as through game coverage. This is an audience being formed, not retained — which means the Falcons have a genuine opportunity to earn foundational loyalty rather than maintain existing fandom.</p>
+        <p>Casual fans adopt teams through cultural identity, not statistics. The brand's perceived cultural positioning influences fan adoption decisions more than win-loss record for this segment.</p>
+      </div>
+      <div class="case-section">
+        <h3>Strategic Opportunity</h3>
+        <p>Position the Falcons as the official team of Atlanta's creative class — not through celebrity endorsements and merchandise drops, but by genuinely investing in the fabric of the city's cultural ecosystem.</p>
+        <div class="strategy-diagram">
+          <h4>From Cultural Investment to Commercial Outcomes</h4>
+          <div class="arrow-chain">
+            <div class="chain-step">Cultural Investment</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Community Identity</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Emotional Affinity</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Year-Round Engagement</div>
+            <div class="chain-arrow">→</div>
+            <div class="chain-step">Commercial Outcomes</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-section">
+        <h3>Brand Thesis</h3>
+        <p><em>Rise Different.</em> Atlanta doesn't follow cultural trends — it starts them. The Falcons can embody that same posture: a franchise that earns its place in culture through originality and community investment, not marketing spend.</p>
+      </div>
+      <div class="case-section">
+        <h3>Three Activation Concepts</h3>
+
+        <div style="margin:20px 0 24px;padding:28px 24px;background:var(--charcoal);">
+          <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">01 — Atlanta Originals</div>
+          <p>A year-round platform spotlighting Atlanta-born creators, chefs, designers, musicians, and entrepreneurs — presented by the Falcons. Not celebrity partnerships. A genuine discovery engine for the city's emerging creative class. Each activation runs in-stadium, online, and in the community.</p>
+          <p style="margin-top:12px;font-size:0.85rem;color:var(--muted);">Business objective: build first-party audience of culturally active 18–35 Atlantans. Metric: audience growth, brand affinity scores, sponsor integration value.</p>
+        </div>
+
+        <div style="margin:0 0 24px;padding:28px 24px;background:var(--charcoal);">
+          <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">02 — The Flock Report</div>
+          <p>A franchise-owned editorial and audio property covering the Falcons from a cultural lens — not a highlight reel, but a point of view. Weekly content covering team culture, music, food, fashion, and city life alongside football. Creator-led, editorially independent, deeply Atlanta.</p>
+          <p style="margin-top:12px;font-size:0.85rem;color:var(--muted);">Business objective: build a media property with its own audience, not dependent on game day cycles. Metric: subscriber growth, episode retention, cross-platform audience conversion.</p>
+        </div>
+
+        <div style="margin:0 0 20px;padding:28px 24px;background:var(--charcoal);">
+          <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">03 — Block By Block</div>
+          <p>A community investment initiative in which the Falcons adopt five Atlanta neighborhoods per season — not through charity, but through direct economic investment: funding local businesses, supporting emerging entrepreneurs, hosting neighborhood-level activations tied to player involvement and local storytelling.</p>
+          <p style="margin-top:12px;font-size:0.85rem;color:var(--muted);">Business objective: build cultural credibility that advertising cannot manufacture. Metric: brand sentiment in key zip codes, local press coverage, community partnership conversion.</p>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-block">
+          <div class="metric-num" style="font-size:1.5rem;">Affinity</div>
+          <div class="metric-label">Brand Affinity Scores</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num" style="font-size:1.5rem;">1P Data</div>
+          <div class="metric-label">First-Party Audience Growth</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num" style="font-size:1.5rem;">Sponsor</div>
+          <div class="metric-label">Partnership Value</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-num" style="font-size:1.5rem;">Tickets</div>
+          <div class="metric-label">New Fan Conversion</div>
+        </div>
+      </div>
+      <div class="takeaway-box">
+        <div class="label">Strategic Takeaway</div>
+        <p>"The Falcons don't need to find culture. They're standing in the city that made it. The question is whether the franchise invests in that relationship or continues to borrow from it."</p>
+      </div>
+    `
+  }
+
+};
+
+// Modal
+function openModal(key) {
+  const c = CASES[key];
+  if (!c) return;
+  const overlay = document.getElementById('modalOverlay');
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-category"><span class="label">${c.category}</span></div>
+    <h1 class="modal-title">${c.title}</h1>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><div class="label">Year</div><span>${c.year}</span></div>
+      <div class="modal-meta-item"><div class="label">Client / Organization</div><span>${c.client}</span></div>
+      <div class="modal-meta-item"><div class="label">Role</div><span>${c.role}</span></div>
+    </div>
+    ${c.body}
+  `;
+  overlay.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => {
+    overlay.classList.add('visible');
+    overlay.querySelector('.modal').scrollTop = 0;
+  });
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.remove('visible');
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }, 400);
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Filter
+function filterWork(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.work-item').forEach(item => {
+    if (cat === 'all') {
+      item.classList.remove('hidden');
+    } else {
+      const cats = item.dataset.categories || '';
+      item.classList.toggle('hidden', !cats.includes(cat));
+    }
+  });
+}
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile menu
+function toggleMenu() {
+  const links = document.getElementById('navLinks');
+  const btn = document.getElementById('menuBtn');
+  const open = links.classList.toggle('open');
+  btn.textContent = open ? '✕' : '☰';
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMenu() {
+  const links = document.getElementById('navLinks');
+  const btn = document.getElementById('menuBtn');
+  links.classList.remove('open');
+  btn.textContent = '☰';
+  document.body.style.overflow = '';
+}
+
+// Lab expand
+function toggleLab(id, btn) {
+  const el = document.getElementById(id);
+  const isExpanded = el.classList.toggle('expanded');
+  btn.innerHTML = isExpanded ? 'Close <span>↑</span>' : (btn.innerHTML.includes('Read') ? 'Read the Strategy <span>↓</span>' : 'View Work <span>↓</span>');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in-view');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
